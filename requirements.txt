@@ -1,0 +1,16 @@
+flask
+flask-cors
+tensorflow
+xgboost
+scikit-learn
+pandas
+numpy
+opencv-python
+Pillow
+shap
+imbalanced-learn
+joblib
+python-dotenv
+gunicorn
+matplotlib
+seaborn

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Sistema Experto de Fisuras</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #141414;
+            --border-color: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-red: #b91c1c;
+            --accent-green: #15803d;
+            --code-bg: #1e1e1e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(185, 28, 28, 0.1) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .nav-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            border-color: var(--accent-red);
+            color: var(--text-primary);
+        }
+
+        /* Sidebar */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            color: var(--accent-red);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Main content */
+        .main-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            color: var(--accent-red);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+        }
+
+        h4 {
+            color: var(--accent-green);
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Code blocks */
+        code {
+            font-family: 'Fira Code', monospace;
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #86efac;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+        }
+
+        /* Method badges */
+        .method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-right: 10px;
+        }
+
+        .method-get {
+            background: rgba(21, 128, 61, 0.2);
+            color: #86efac;
+            border: 1px solid var(--accent-green);
+        }
+
+        .method-post {
+            background: rgba(185, 28, 28, 0.2);
+            color: #fca5a5;
+            border: 1px solid var(--accent-red);
+        }
+
+        .method-delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+        }
+
+        /* Endpoint card */
+        .endpoint {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .endpoint-path {
+            font-family: 'Fira Code', monospace;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        /* Response example */
+        .response-example {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent-green);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Documentación de la API</h1>
+            <p style="color: var(--text-secondary); margin-top: 10px;">Sistema Experto de Predicción de Fisuras</p>
+            <div class="nav-links">
+                <a href="/">🏠 Inicio</a>
+                <a href="/history">📊 Historial</a>
+                <a href="/api/health">🔍 Estado API</a>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Contenido</h3>
+                <ul>
+                    <li><a href="#introduccion">Introducción</a></li>
+                    <li><a href="#autenticacion">Autenticación</a></li>
+                    <li><a href="#endpoints">Endpoints</a></li>
+                    <li><a href="#prediccion">Predicción</a></li>
+                    <li><a href="#batch">Predicción por Lotes</a></li>
+                    <li><a href="#explicacion">Explicación</a></li>
+                    <li><a href="#historial">Historial</a></li>
+                    <li><a href="#metricas">Métricas</a></li>
+                    <li><a href="#errores">Códigos de Error</a></li>
+                    <li><a href="#ejemplos">Ejemplos</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main content -->
+            <main class="main-content">
+                <!-- Introducción -->
+                <section id="introduccion">
+                    <h2>Introducción</h2>
+                    <p>La API del Sistema Experto de Predicción de Fisuras proporciona endpoints REST para clasificar fisuras estructurales en dos categorías principales:</p>
+                    <ul style="color: var(--text-secondary); margin: 15px 0 15px 30px;">
+                        <li><strong>Deslizamiento (Shear/Sliding)</strong></li>
+                        <li><strong>Pandeo por Compresión (Buckling/Compression)</strong></li>
+                    </ul>
+                    <p><strong>URL Base:</strong> <code>http://localhost:5000</code></p>
+                    <p><strong>Formato de respuesta:</strong> <code>application/json</code></p>
+                </section>
+
+                <!-- Autenticación -->
+                <section id="autenticacion">
+                    <h2>Autenticación</h2>
+                    <p>Actualmente, la API no requiere autenticación. Para uso en producción, se recomienda implementar autenticación mediante tokens JWT o API Keys.</p>
+                </section>
+
+                <!-- Endpoints -->
+                <section id="endpoints">
+                    <h2>Endpoints Principales</h2>
+
+                    <!-- Health Check -->
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-get">GET</span>
+                            <span class="endpoint-path">/api/health</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Verificar el estado de la API y modelos cargados.</p>
+                        
+                        <h4>Respuesta exitosa (200 OK):</h4>
+                        <pre><code>{
+  "status": "healthy",
+  "timestamp": "2024-11-15T10:30:00",
+  "models": {
+    "image_model": true,
+    "tabular_model": true,
+    "fusion_model": true
+  },
+  "predictions_made": 42
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- Predicción -->
+                <section id="prediccion">
+                    <h2>Predicción Individual</h2>
+                    
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-post">POST</span>
+                            <span class="endpoint-path">/api/predict</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Realizar predicción de una fisura individual.</p>
+                        
+                        <h4>Parámetros (multipart/form-data):</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parámetro</th>
+                                    <th>Tipo</th>
+                                    <th>Requerido</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>image</code></td>
+                                    <td>File</td>
+                                    <td>✓</td>
+                                    <td>Imagen de la fisura (JPG, PNG)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>length_mm</code></td>
+                                    <td>Float</td>
+                                    <td>✓</td>
+                                    <td>Longitud de la fisura en milímetros</td>
+                                </tr>
+                                <tr>
+                                    <td><code>width_mm</code></td>
+                                    <td>Float</td>
+                                    <td>✓</td>
+                                    <td>Ancho de la fisura en milímetros</td>
+                                </tr>
+                                <tr>
+                                    <td><code>depth_pct_of_thickness</code></td>
+                                    <td>Float</td>
+                                    <td>✓</td>
+                                    <td>Profundidad como % del espesor (0-100)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>orientation_deg</code></td>
+                                    <td>Float</td>
+                                    <td></td>
+                                    <td>Orientación en grados (0-180)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>lateral_displacement_mm</code></td>
+                                    <td>Float</td>
+                                    <td></td>
+                                    <td>Desplazamiento lateral en mm</td>
+                                </tr>
+                                <tr>
+                                    <td><code>age_years</code></td>
+                                    <td>Integer</td>
+                                    <td></td>
+                                    <td>Edad de la estructura en años</td>
+                                </tr>
+                                <tr>
+                                    <td><code>surface_type</code></td>
+                                    <td>String</td>
+                                    <td></td>
+                                    <td>Tipo de superficie estructural</td>
+                                </tr>
+                                <tr>
+                                    <td><code>material</code></td>
+                                    <td>String</td>
+                                    <td></td>
+                                    <td>Material de construcción</td>
+                                </tr>
+                                <tr>
+                                    <td><code>pattern</code></td>
+                                    <td>String</td>
+                                    <td></td>
+                                    <td>Patrón de la fisura</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Respuesta exitosa (200 OK):</h4>
+                        <pre><code>{
+  "prediction": {
+    "label": "Deslizamiento (Shear/Sliding)",
+    "confidence": 0.9234,
+    "class_probabilities": {
+      "Deslizamiento (Shear/Sliding)": 0.9234,
+      "Pandeo por compresión (Buckling/Compression)": 0.0766
+    }
+  },
+  "individual_models": {
+    "image_model": {
+      "label": "Deslizamiento (Shear/Sliding)",
+      "confidence": 0.8912,
+      "class_probabilities": {...}
+    },
+    "tabular_model": {
+      "label": "Deslizamiento (Shear/Sliding)",
+      "confidence": 0.9456,
+      "class_probabilities": {...}
+    }
+  },
+  "metadata": {
+    "models_agree": true,
+    "consensus_level": 1.0,
+    "image_filename": "20241115_103000_crack.jpg",
+    "timestamp": "2024-11-15T10:30:00"
+  }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- Predicción por lotes -->
+                <section id="batch">
+                    <h2>Predicción por Lotes</h2>
+                    
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-post">POST</span>
+                            <span class="endpoint-path">/api/predict/batch</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Realizar múltiples predicciones simultáneamente.</p>
+                        
+                        <h4>Parámetros:</h4>
+                        <ul style="color: var(--text-secondary); margin: 15px 0 15px 30px;">
+                            <li><code>images</code>: Array de archivos de imagen</li>
+                            <li><code>data</code>: JSON con array de objetos de datos tabulares</li>
+                        </ul>
+
+                        <h4>Respuesta exitosa (200 OK):</h4>
+                        <pre><code>{
+  "total": 5,
+  "successful": 5,
+  "failed": 0,
+  "results": [
+    {
+      "index": 0,
+      "filename": "20241115_103000_0_crack1.jpg",
+      "prediction": {...},
+      "individual_models": {...}
+    },
+    ...
+  ]
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- Explicación -->
+                <section id="explicacion">
+                    <h2>Explicación Detallada</h2>
+                    
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-post">POST</span>
+                            <span class="endpoint-path">/api/explain</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Obtener explicación detallada con features importantes y recomendaciones.</p>
+                        
+                        <p>Acepta los mismos parámetros que <code>/api/predict</code>.</p>
+
+                        <h4>Respuesta incluye:</h4>
+                        <ul style="color: var(--text-secondary); margin: 15px 0 15px 30px;">
+                            <li>Predicción completa</li>
+                            <li>Top características contribuyentes</li>
+                            <li>Indicadores de severidad</li>
+                            <li>Recomendaciones de acción</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Historial -->
+                <section id="historial">
+                    <h2>Gestión de Historial</h2>
+
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-get">GET</span>
+                            <span class="endpoint-path">/api/history</span>
+                        </div>
+                        <p><strong>Parámetros de consulta:</strong></p>
+                        <ul style="color: var(--text-secondary); margin: 15px 0 15px 30px;">
+                            <li><code>limit</code>: Número máximo de resultados (default: 50)</li>
+                            <li><code>offset</code>: Desplazamiento para paginación (default: 0)</li>
+                        </ul>
+                    </div>
+
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-get">GET</span>
+                            <span class="endpoint-path">/api/history/{id}</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Obtener predicción específica por ID.</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-delete">DELETE</span>
+                            <span class="endpoint-path">/api/history/clear</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Limpiar todo el historial de predicciones.</p>
+                    </div>
+                </section>
+
+                <!-- Métricas -->
+                <section id="metricas">
+                    <h2>Métricas y Estadísticas</h2>
+
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-get">GET</span>
+                            <span class="endpoint-path">/api/metrics</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Obtener métricas de entrenamiento del modelo.</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <div class="endpoint-header">
+                            <span class="method method-get">GET</span>
+                            <span class="endpoint-path">/api/stats</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Obtener estadísticas de uso de la API.</p>
+                    </div>
+                </section>
+
+                <!-- Códigos de error -->
+                <section id="errores">
+                    <h2>Códigos de Error</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Significado</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>400</code></td>
+                                <td>Bad Request</td>
+                                <td>Parámetros inválidos o faltantes</td>
+                            </tr>
+                            <tr>
+                                <td><code>404</code></td>
+                                <td>Not Found</td>
+                                <td>Recurso no encontrado</td>
+                            </tr>
+                            <tr>
+                                <td><code>413</code></td>
+                                <td>Payload Too Large</td>
+                                <td>Archivo de imagen muy grande (&gt;10MB)</td>
+                            </tr>
+                            <tr>
+                                <td><code>500</code></td>
+                                <td>Internal Server Error</td>
+                                <td>Error interno del servidor</td>
+                            </tr>
+                            <tr>
+                                <td><code>503</code></td>
+                                <td>Service Unavailable</td>
+                                <td>Modelos no cargados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Ejemplos -->
+                <section id="ejemplos">
+                    <h2>Ejemplos de Uso</h2>
+
+                    <h3>Python con requests</h3>
+                    <pre><code>import requests
+
+url = 'http://localhost:5000/api/predict'
+
+files = {'image': open('crack.jpg', 'rb')}
+data = {
+    'length_mm': 1500,
+    'width_mm': 8.5,
+    'depth_pct_of_thickness': 65,
+    'orientation_deg': 110,
+    'lateral_displacement_mm': 25,
+    'age_years': 35,
+    'distance_to_nearest_joint_mm': 200,
+    'surface_type': 'Hormigón pretensado',
+    'material': 'Hormigón armado',
+    'pattern': 'Fisura diagonal'
+}
+
+response = requests.post(url, files=files, data=data)
+result = response.json()
+
+print(f"Predicción: {result['prediction']['label']}")
+print(f"Confianza: {result['prediction']['confidence']:.2%}")</code></pre>
+
+                    <h3>cURL</h3>
+                    <pre><code>curl -X POST http://localhost:5000/api/predict \
+  -F "image=@crack.jpg" \
+  -F "length_mm=1500" \
+  -F "width_mm=8.5" \
+  -F "depth_pct_of_thickness=65" \
+  -F "surface_type=Hormigón pretensado" \
+  -F "material=Hormigón armado"</code></pre>
+
+                    <h3>JavaScript con fetch</h3>
+                    <pre><code>const formData = new FormData();
+formData.append('image', imageFile);
+formData.append('length_mm', 1500);
+formData.append('width_mm', 8.5);
+formData.append('depth_pct_of_thickness', 65);
+
+fetch('http://localhost:5000/api/predict', {
+    method: 'POST',
+    body: formData
+})
+.then(response => response.json())
+.then(data => {
+    console.log('Predicción:', data.prediction.label);
+    console.log('Confianza:', data.prediction.confidence);
+});</code></pre>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
